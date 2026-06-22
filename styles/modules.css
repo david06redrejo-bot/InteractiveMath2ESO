@@ -1,0 +1,524 @@
+/* =============================================
+   MatesCat 2n ESO — MODULES CSS
+   Estilos específicos para manipuladores visuales
+   ============================================= */
+
+/* ---- Canvas Containers ---- */
+.canvas-container {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+}
+
+.canvas-container canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+
+.canvas-label {
+  position: absolute;
+  bottom: var(--space-sm);
+  right: var(--space-sm);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  background: rgba(13, 13, 18, 0.8);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+}
+
+/* ---- Recta Numérica ---- */
+.number-line-container {
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Balanza Interactiva ---- */
+.balance-container {
+  width: 100%;
+  min-height: 280px;
+  position: relative;
+}
+
+.balance-fulcrum {
+  position: absolute;
+  bottom: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 30px solid var(--text-muted);
+}
+
+.balance-beam {
+  position: absolute;
+  bottom: calc(20% + 28px);
+  left: 10%;
+  right: 10%;
+  height: 4px;
+  background: var(--text-secondary);
+  border-radius: var(--radius-full);
+  transform-origin: center center;
+  transition: transform 0.5s var(--ease-out);
+}
+
+.balance-plate {
+  position: absolute;
+  bottom: calc(20% + 32px);
+  width: 38%;
+  min-height: 80px;
+  background: var(--bg-tertiary);
+  border: 1.5px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.balance-plate.left {
+  left: 3%;
+}
+
+.balance-plate.right {
+  right: 3%;
+}
+
+.balance-term {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: grab;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.balance-term:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+.balance-term.variable {
+  background: var(--accent-primary-dim);
+  color: var(--accent-primary);
+  border: 1.5px solid var(--accent-primary);
+}
+
+.balance-term.number {
+  background: var(--accent-secondary-dim);
+  color: var(--accent-secondary);
+  border: 1.5px solid var(--accent-secondary);
+}
+
+.balance-term.negative {
+  border-style: dashed;
+}
+
+.balance-operator {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.balance-equals {
+  position: absolute;
+  bottom: calc(20% + 55px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+/* ---- Plano Cartesiano ---- */
+.cartesian-container {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.cartesian-container canvas {
+  cursor: crosshair;
+}
+
+.cartesian-coords {
+  position: absolute;
+  top: var(--space-sm);
+  left: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  background: rgba(13, 13, 18, 0.8);
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+}
+
+/* ---- Figuras Geométricas ---- */
+.geometry-svg {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.geometry-svg .shape-fill {
+  fill: var(--accent-primary-dim);
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+  transition: fill var(--transition-fast);
+}
+
+.geometry-svg .shape-fill:hover {
+  fill: var(--accent-primary-glow);
+}
+
+.geometry-svg .shape-fill.selected {
+  fill: var(--accent-secondary-dim);
+  stroke: var(--accent-secondary);
+}
+
+.geometry-svg .dimension-line {
+  stroke: var(--accent-warning);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.geometry-svg .dimension-text {
+  fill: var(--accent-warning);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.geometry-svg .right-angle {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+.geometry-svg .label {
+  fill: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---- 3D Figures (Isometric) ---- */
+.iso-figure {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.iso-figure .face-top {
+  fill: rgba(124, 110, 240, 0.25);
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
+}
+
+.iso-figure .face-left {
+  fill: rgba(124, 110, 240, 0.15);
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
+}
+
+.iso-figure .face-right {
+  fill: rgba(124, 110, 240, 0.08);
+  stroke: var(--accent-primary);
+  stroke-width: 1.5;
+}
+
+.iso-figure .face-top:hover,
+.iso-figure .face-left:hover,
+.iso-figure .face-right:hover {
+  fill: rgba(124, 110, 240, 0.35);
+}
+
+/* ---- Gráfico de Barras ---- */
+.bar-chart-container {
+  width: 100%;
+  min-height: 250px;
+  position: relative;
+}
+
+.bar-chart-container canvas {
+  cursor: pointer;
+}
+
+.bar-tooltip {
+  position: absolute;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  font-size: var(--text-xs);
+  color: var(--text-primary);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+  white-space: nowrap;
+}
+
+.bar-tooltip.visible {
+  opacity: 1;
+}
+
+/* ---- Urna de Probabilidad ---- */
+.urn-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.urn-visual {
+  width: 180px;
+  height: 200px;
+  position: relative;
+}
+
+.urn-visual canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.urn-result {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: var(--text-lg);
+  animation: popIn 0.4s var(--ease-spring);
+  box-shadow: var(--shadow-md);
+}
+
+.urn-stats {
+  display: flex;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.urn-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.urn-stat-color {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+/* ---- Dado ---- */
+.dice-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.dice {
+  width: 80px;
+  height: 80px;
+  background: var(--bg-tertiary);
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  padding: 10px;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.dice:hover {
+  transform: scale(1.05);
+}
+
+.dice:active {
+  transform: scale(0.95);
+}
+
+.dice.rolling {
+  animation: diceRoll 0.5s ease;
+}
+
+@keyframes diceRoll {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(90deg) scale(0.9); }
+  50% { transform: rotate(180deg) scale(1); }
+  75% { transform: rotate(270deg) scale(0.9); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+.dice-dot {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: transparent;
+}
+
+.dice-dot.visible {
+  background: var(--text-primary);
+}
+
+/* ---- Fraction Visualization (rectángulos divididos) ---- */
+.fraction-visual {
+  display: flex;
+  gap: var(--space-lg);
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.fraction-rect {
+  display: grid;
+  border: 2px solid var(--border-medium);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.fraction-rect-part {
+  border: 1px solid var(--border-subtle);
+  min-width: 30px;
+  min-height: 40px;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  background: var(--bg-tertiary);
+}
+
+.fraction-rect-part.filled {
+  background: var(--accent-primary);
+}
+
+.fraction-rect-part:hover {
+  background: var(--accent-primary-dim);
+}
+
+.fraction-rect-part.filled:hover {
+  background: var(--accent-primary);
+  filter: brightness(1.2);
+}
+
+/* ---- Frequency Table ---- */
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.freq-table th {
+  background: var(--bg-tertiary);
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.freq-table td {
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+}
+
+.freq-table td .input {
+  width: 60px;
+  padding: 4px 8px;
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+/* ---- Exercise Layout (dos columnas) ---- */
+.exercise-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.exercise-layout .exercise-visual-col {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-xl));
+}
+
+@media (max-width: 900px) {
+  .exercise-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-layout .exercise-visual-col {
+    position: static;
+  }
+}
+
+/* ---- Number Line Arrows ---- */
+.number-line-arrow {
+  stroke: var(--accent-primary);
+  stroke-width: 2;
+  fill: none;
+  marker-end: url(#arrowhead);
+}
+
+.number-line-arrow.positive {
+  stroke: var(--accent-success);
+}
+
+.number-line-arrow.negative {
+  stroke: var(--accent-error);
+}
+
+/* ---- Module Header ---- */
+.module-header {
+  margin-bottom: var(--space-xl);
+}
+
+.module-header-title {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.module-header-title-icon {
+  font-size: 32px;
+}
+
+.module-header-desc {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-top: var(--space-sm);
+  max-width: 600px;
+  line-height: 1.7;
+}

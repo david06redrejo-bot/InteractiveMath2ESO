@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="MatesCat — App interactiva de Matemáticas de 2º ESO (LOMLOE Cataluña). Practica aritmética, álgebra, geometría, funciones y estadística con problemas infinitos generados algorítmicamente.">
+  <title>MatesCat · Matemáticas 2n ESO</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/modules.css">
+
+  <!-- Favicon (inline SVG data URI) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>∑</text></svg>">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ====== Sidebar ====== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación lateral">
+      <!-- Se rellena dinámicamente por App.renderSidebar() -->
+    </aside>
+
+    <!-- ====== Overlay para sidebar en móvil ====== -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ====== Main Wrapper ====== -->
+    <div class="main-wrapper">
+
+      <!-- ====== Header ====== -->
+      <header class="header" role="banner">
+        <div class="header-left">
+          <button class="header-hamburger" id="header-hamburger"
+                  onclick="App.toggleSidebar()"
+                  aria-label="Abrir menú"
+                  title="Menú">
+            ☰
+          </button>
+          <div class="header-breadcrumb" id="header-breadcrumb">
+            <span class="header-breadcrumb-current">Inicio</span>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="header-streak" title="Racha de aciertos consecutivos">
+            <span class="header-streak-icon">🔥</span>
+            <span id="header-streak-value">0</span>
+          </div>
+          <div class="header-stats" title="Precisión global">
+            <span>Precisión</span>
+            <span class="header-stats-value" id="header-accuracy">0%</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====== Content Area ====== -->
+      <main class="content" id="app-content" role="main">
+        <!-- Se rellena dinámicamente por el Router -->
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ====== Scripts (orden: dependencias primero) ====== -->
+  <script src="js/progress.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/feedback.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
